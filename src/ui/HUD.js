@@ -32,7 +32,7 @@ export default class HUD {
 
     // 背景
     const bg = this.scene.add.graphics();
-    bg.fillStyle(0x0a0a1e, 0.9);
+    bg.fillStyle(0x1a1a1a, 0.9);
     bg.fillRect(0, 0, width, 55);
     bg.lineStyle(1, COLORS.UI_PRIMARY, 0.3);
     bg.lineBetween(0, 55, width, 55);
@@ -50,7 +50,7 @@ export default class HUD {
       fontSize: '20px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#ffffff'
+      color: '#e8e8e8'
     }).setOrigin(0.5);
     this.container.add(title);
 
@@ -58,7 +58,7 @@ export default class HUD {
     this.movesText = this.scene.add.text(width - 120, 18, '步数: 0', {
       fontSize: '18px',
       fontFamily: 'Arial, sans-serif',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0, 0);
     this.container.add(this.movesText);
 
@@ -76,7 +76,7 @@ export default class HUD {
       const hint = this.scene.add.text(width - 120, 36, hintText, {
         fontSize: '12px',
         fontFamily: 'Arial, sans-serif',
-        color: '#f39c12'
+        color: '#c49a5c'
       }).setOrigin(0, 0);
       this.container.add(hint);
     }
@@ -85,7 +85,7 @@ export default class HUD {
     this.statusText = this.scene.add.text(width / 2, 48, '', {
       fontSize: '12px',
       fontFamily: 'Arial, sans-serif',
-      color: '#888888'
+      color: '#808080'
     }).setOrigin(0.5);
     this.statusText.setVisible(false);
     this.container.add(this.statusText);
@@ -105,7 +105,7 @@ export default class HUD {
 
     // 按钮背景
     const bg = this.scene.add.graphics();
-    this.drawRoundedButton(bg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 6, 0x16213e, COLORS.UI_PRIMARY, 2);
+    this.drawRoundedButton(bg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 6, 0x242424, COLORS.UI_PRIMARY, 2);
     btnContainer.add(bg);
 
     // 按钮文字
@@ -113,7 +113,7 @@ export default class HUD {
       fontSize: '20px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     btnContainer.add(text);
 
@@ -124,14 +124,14 @@ export default class HUD {
 
     hitArea.on('pointerover', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 6, 0x1a1a3e, 0x7de8ff, 3);
-      text.setColor('#7de8ff');
+      this.drawRoundedButton(bg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 6, 0x2e2e2e, 0xe8a878, 3);
+      text.setColor('#e8a878');
     });
 
     hitArea.on('pointerout', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 6, 0x16213e, COLORS.UI_PRIMARY, 2);
-      text.setColor('#53d8fb');
+      this.drawRoundedButton(bg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 6, 0x242424, COLORS.UI_PRIMARY, 2);
+      text.setColor('#d4915e');
     });
 
     hitArea.on('pointerdown', () => {

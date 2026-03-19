@@ -1,385 +1,542 @@
 import { TILE_SIZE, COLORS, TILE_TYPE, ITEM_TYPE } from '../constants.js';
 
 /**
+ * 纹理生成器 - 极简工业风格
+ * 使用2倍分辨率绘制以获得更清晰的效果
+ */
+
+// 缩放因子
+const SCALE = 2;
+const SIZE = TILE_SIZE * SCALE; // 128
+
+/**
  * 生成所有游戏纹理
  * @param {Phaser.Scene} scene - Phaser 场景实例
  */
 export function generateAllTextures(scene) {
-  const size = TILE_SIZE;
-  const itemSize = 24;
+  const itemSize = 24 * SCALE;
 
   // 生成空地纹理
-  generateEmptyTexture(scene, size);
+  generateEmptyTexture(scene);
 
   // 生成传送带纹理
-  generateConveyorTexture(scene, size);
+  generateConveyorTexture(scene);
 
   // 生成源点纹理
-  generateSourceTexture(scene, size);
+  generateSourceTexture(scene);
 
   // 生成目标点纹理
-  generateTargetTexture(scene, size);
+  generateTargetTexture(scene);
 
   // 生成分流器纹理
-  generateSplitterTexture(scene, size);
+  generateSplitterTexture(scene);
 
   // 生成合流器纹理
-  generateMergerTexture(scene, size);
+  generateMergerTexture(scene);
 
   // 生成加工器纹理
-  generateProcessorTexture(scene, size);
+  generateProcessorTexture(scene);
 
   // 生成过滤器纹理
-  generateFilterTexture(scene, size);
+  generateFilterTexture(scene);
 
   // 生成缓冲区纹理
-  generateBufferTexture(scene, size);
+  generateBufferTexture(scene);
 
   // 生成墙壁纹理
-  generateWallTexture(scene, size);
+  generateWallTexture(scene);
 
   // 生成高亮纹理
-  generateHighlightTexture(scene, size);
+  generateHighlightTexture(scene);
 
   // 生成物品纹理
   generateItemTextures(scene, itemSize);
 }
 
 /**
+ * 绘制工业风格的圆角矩形底板
+ * @param {Phaser.GameObjects.Graphics} g - Graphics对象
+ * @param {number} x - 起始X
+ * @param {number} y - 起始Y
+ * @param {number} width - 宽度
+ * @param {number} height - 高度
+ * @param {number} radius - 圆角半径
+ * @param {number} fillColor - 填充颜色
+ * @param {number} borderColor - 边框颜色（可选）
+ */
+function drawIndustrialPanel(g, x, y, width, height, radius, fillColor, borderColor = null) {
+  // 主填充
+  g.fillStyle(fillColor, 1);
+  g.fillRoundedRect(x, y, width, height, radius);
+  
+  // 内凹效果 - 顶部高光线
+  const highlightColor = lightenColor(fillColor, 20);
+  g.lineStyle(2, highlightColor, 0.4);
+  g.beginPath();
+  g.moveTo(x + radius, y + 2);
+  g.lineTo(x + width - radius, y + 2);
+  g.strokePath();
+  
+  // 内凹效果 - 底部阴影线
+  const shadowColor = darkenColor(fillColor, 30);
+  g.lineStyle(2, shadowColor, 0.5);
+  g.beginPath();
+  g.moveTo(x + radius, y + height - 2);
+  g.lineTo(x + width - radius, y + height - 2);
+  g.strokePath();
+  
+  // 边框
+  if (borderColor) {
+    g.lineStyle(3, borderColor, 0.6);
+    g.strokeRoundedRect(x, y, width, height, radius);
+  }
+}
+
+/**
+ * 使颜色变亮
+ */
+function lightenColor(color, percent) {
+  const r = Math.min(255, ((color >> 16) & 0xFF) + percent);
+  const g = Math.min(255, ((color >> 8) & 0xFF) + percent);
+  const b = Math.min(255, (color & 0xFF) + percent);
+  return (r << 16) | (g << 8) | b;
+}
+
+/**
+ * 使颜色变暗
+ */
+function darkenColor(color, percent) {
+  const r = Math.max(0, ((color >> 16) & 0xFF) - percent);
+  const g = Math.max(0, ((color >> 8) & 0xFF) - percent);
+  const b = Math.max(0, (color & 0xFF) - percent);
+  return (r << 16) | (g << 8) | b;
+}
+
+/**
  * 生成空地纹理
  */
-function generateEmptyTexture(scene, size) {
+function generateEmptyTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
   
   // 深色背景
   g.fillStyle(COLORS.EMPTY, 1);
-  g.fillRect(0, 0, size, size);
+  g.fillRect(0, 0, SIZE, SIZE);
   
-  // 虚线边框
-  g.lineStyle(1, COLORS.GRID_LINE, 0.5);
-  const dashLen = 4;
-  const gap = 4;
+  // 微妙的虚线边框
+  g.lineStyle(2, COLORS.GRID_LINE, 0.3);
+  const dashLen = 8;
+  const gap = 8;
   
   // 上边
-  for (let x = 0; x < size; x += dashLen + gap) {
-    g.lineBetween(x, 0, Math.min(x + dashLen, size), 0);
+  for (let x = 0; x < SIZE; x += dashLen + gap) {
+    g.lineBetween(x, 0, Math.min(x + dashLen, SIZE), 0);
   }
   // 下边
-  for (let x = 0; x < size; x += dashLen + gap) {
-    g.lineBetween(x, size - 1, Math.min(x + dashLen, size), size - 1);
+  for (let x = 0; x < SIZE; x += dashLen + gap) {
+    g.lineBetween(x, SIZE - 1, Math.min(x + dashLen, SIZE), SIZE - 1);
   }
   // 左边
-  for (let y = 0; y < size; y += dashLen + gap) {
-    g.lineBetween(0, y, 0, Math.min(y + dashLen, size));
+  for (let y = 0; y < SIZE; y += dashLen + gap) {
+    g.lineBetween(0, y, 0, Math.min(y + dashLen, SIZE));
   }
   // 右边
-  for (let y = 0; y < size; y += dashLen + gap) {
-    g.lineBetween(size - 1, y, size - 1, Math.min(y + dashLen, size));
+  for (let y = 0; y < SIZE; y += dashLen + gap) {
+    g.lineBetween(SIZE - 1, y, SIZE - 1, Math.min(y + dashLen, SIZE));
   }
   
-  g.generateTexture(TILE_TYPE.EMPTY, size, size);
+  g.generateTexture(TILE_TYPE.EMPTY, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成传送带纹理（箭头指向右方）
  */
-function generateConveyorTexture(scene, size) {
+function generateConveyorTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 12;
   
-  // 深蓝底色
-  g.fillStyle(COLORS.CONVEYOR, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 4);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.CONVEYOR, COLORS.GRID_LINE);
   
-  // 浅蓝箭头指向右方
+  // 传送带轨道效果
+  const trackY = SIZE / 2;
+  const trackWidth = SIZE * 0.7;
+  const trackHeight = 20;
+  g.fillStyle(darkenColor(COLORS.CONVEYOR, 20), 1);
+  g.fillRoundedRect((SIZE - trackWidth) / 2, trackY - trackHeight / 2, trackWidth, trackHeight, 6);
+  
+  // 亮银灰箭头
   g.fillStyle(COLORS.CONVEYOR_ARROW, 1);
-  const cx = size / 2;
-  const cy = size / 2;
-  const arrowLen = size * 0.5;
-  const arrowWidth = size * 0.25;
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
+  const arrowLen = SIZE * 0.45;
+  const arrowWidth = SIZE * 0.22;
   
   // 箭头主体（三角形）
   g.beginPath();
-  g.moveTo(cx + arrowLen / 2, cy);           // 箭头尖端
-  g.lineTo(cx - arrowLen / 4, cy - arrowWidth);  // 左上
-  g.lineTo(cx - arrowLen / 4, cy + arrowWidth);  // 左下
+  g.moveTo(cx + arrowLen / 2, cy);
+  g.lineTo(cx - arrowLen / 6, cy - arrowWidth);
+  g.lineTo(cx - arrowLen / 6, cy + arrowWidth);
   g.closePath();
   g.fillPath();
   
   // 箭头尾部（矩形）
-  g.fillRect(cx - arrowLen / 2, cy - arrowWidth / 2, arrowLen / 3, arrowWidth);
+  const tailWidth = arrowLen / 2.5;
+  const tailHeight = arrowWidth * 0.8;
+  g.fillRoundedRect(cx - arrowLen / 2, cy - tailHeight / 2, tailWidth, tailHeight, 4);
   
-  g.generateTexture(TILE_TYPE.CONVEYOR, size, size);
+  g.generateTexture(TILE_TYPE.CONVEYOR, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成源点纹理
  */
-function generateSourceTexture(scene, size) {
+function generateSourceTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 16;
   
-  // 绿色圆角方块
-  g.fillStyle(COLORS.SOURCE, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 8);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.SOURCE, darkenColor(COLORS.SOURCE, 30));
   
-  // "S" 标记
-  g.fillStyle(0xffffff, 1);
-  const textSize = size * 0.4;
+  // 内部圆形装饰
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
   
-  // 手动绘制 S 形状
-  g.lineStyle(4, 0xffffff, 1);
-  const cx = size / 2;
-  const cy = size / 2;
+  g.lineStyle(4, 0xe8e8e8, 0.8);
+  g.strokeCircle(cx, cy, 28);
   
-  // 上半圆弧（向左弯）
+  // S 形状（更粗的线条）
+  g.lineStyle(8, 0xe8e8e8, 1);
+  
+  // 上半圆弧
   g.beginPath();
-  g.arc(cx, cy - 8, 10, Math.PI * 1.5, Math.PI * 0.5, true);
+  g.arc(cx, cy - 12, 16, Math.PI * 1.5, Math.PI * 0.5, true);
   g.strokePath();
   
-  // 下半圆弧（向右弯）
+  // 下半圆弧
   g.beginPath();
-  g.arc(cx, cy + 8, 10, Math.PI * 0.5, Math.PI * 1.5, true);
+  g.arc(cx, cy + 12, 16, Math.PI * 0.5, Math.PI * 1.5, true);
   g.strokePath();
   
-  g.generateTexture(TILE_TYPE.SOURCE, size, size);
+  // 出口指示箭头
+  g.fillStyle(0xe8e8e8, 0.7);
+  g.beginPath();
+  g.moveTo(SIZE - 20, cy);
+  g.lineTo(SIZE - 32, cy - 8);
+  g.lineTo(SIZE - 32, cy + 8);
+  g.closePath();
+  g.fillPath();
+  
+  g.generateTexture(TILE_TYPE.SOURCE, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成目标点纹理
  */
-function generateTargetTexture(scene, size) {
+function generateTargetTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 16;
   
-  // 红色圆角方块
-  g.fillStyle(COLORS.TARGET, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 8);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.TARGET, darkenColor(COLORS.TARGET, 30));
   
-  // 空心圆圈
-  g.lineStyle(3, 0xffffff, 1);
-  g.strokeCircle(size / 2, size / 2, size * 0.25);
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
   
-  // "T" 标记
-  g.lineStyle(4, 0xffffff, 1);
-  const cx = size / 2;
-  const cy = size / 2;
+  // 同心圆目标图案
+  g.lineStyle(5, 0xe8e8e8, 0.9);
+  g.strokeCircle(cx, cy, 32);
+  g.lineStyle(4, 0xe8e8e8, 0.7);
+  g.strokeCircle(cx, cy, 20);
   
-  // T 的横线
-  g.lineBetween(cx - 10, cy - 12, cx + 10, cy - 12);
-  // T 的竖线
-  g.lineBetween(cx, cy - 12, cx, cy + 12);
+  // 中心实心圆
+  g.fillStyle(0xe8e8e8, 0.9);
+  g.fillCircle(cx, cy, 10);
   
-  g.generateTexture(TILE_TYPE.TARGET, size, size);
+  // 入口指示箭头
+  g.fillStyle(0xe8e8e8, 0.7);
+  g.beginPath();
+  g.moveTo(20, cy);
+  g.lineTo(32, cy - 8);
+  g.lineTo(32, cy + 8);
+  g.closePath();
+  g.fillPath();
+  
+  g.generateTexture(TILE_TYPE.TARGET, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成分流器纹理
  */
-function generateSplitterTexture(scene, size) {
+function generateSplitterTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 12;
   
-  // 橙色方块
-  g.fillStyle(COLORS.SPLITTER, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 4);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.SPLITTER, darkenColor(COLORS.SPLITTER, 30));
   
-  // Y形分叉图案
-  g.lineStyle(4, 0xffffff, 1);
-  const cx = size / 2;
-  const cy = size / 2;
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
+  
+  // Y形分叉图案（更粗线条）
+  g.lineStyle(8, 0xe8e8e8, 1);
   
   // 主干（从左到中心）
-  g.lineBetween(cx - 20, cy, cx, cy);
+  g.lineBetween(cx - 36, cy, cx - 4, cy);
   
   // 上分支
-  g.lineBetween(cx, cy, cx + 18, cy - 14);
+  g.lineBetween(cx, cy, cx + 32, cy - 24);
   
   // 下分支
-  g.lineBetween(cx, cy, cx + 18, cy + 14);
+  g.lineBetween(cx, cy, cx + 32, cy + 24);
   
-  g.generateTexture(TILE_TYPE.SPLITTER, size, size);
+  // 分支端点箭头
+  g.fillStyle(0xe8e8e8, 1);
+  // 上箭头
+  g.beginPath();
+  g.moveTo(cx + 40, cy - 28);
+  g.lineTo(cx + 28, cy - 22);
+  g.lineTo(cx + 32, cy - 34);
+  g.closePath();
+  g.fillPath();
+  // 下箭头
+  g.beginPath();
+  g.moveTo(cx + 40, cy + 28);
+  g.lineTo(cx + 28, cy + 22);
+  g.lineTo(cx + 32, cy + 34);
+  g.closePath();
+  g.fillPath();
+  
+  g.generateTexture(TILE_TYPE.SPLITTER, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成合流器纹理
  */
-function generateMergerTexture(scene, size) {
+function generateMergerTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 12;
   
-  // 紫色方块
-  g.fillStyle(COLORS.MERGER, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 4);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.MERGER, darkenColor(COLORS.MERGER, 30));
   
-  // 倒Y合流图案
-  g.lineStyle(4, 0xffffff, 1);
-  const cx = size / 2;
-  const cy = size / 2;
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
+  
+  // 倒Y合流图案（更粗线条）
+  g.lineStyle(8, 0xe8e8e8, 1);
   
   // 上输入
-  g.lineBetween(cx - 18, cy - 14, cx, cy);
+  g.lineBetween(cx - 32, cy - 24, cx, cy);
   
   // 下输入
-  g.lineBetween(cx - 18, cy + 14, cx, cy);
+  g.lineBetween(cx - 32, cy + 24, cx, cy);
   
   // 输出（从中心到右）
-  g.lineBetween(cx, cy, cx + 20, cy);
+  g.lineBetween(cx + 4, cy, cx + 36, cy);
   
-  g.generateTexture(TILE_TYPE.MERGER, size, size);
+  // 输出端点箭头
+  g.fillStyle(0xe8e8e8, 1);
+  g.beginPath();
+  g.moveTo(cx + 44, cy);
+  g.lineTo(cx + 32, cy - 10);
+  g.lineTo(cx + 32, cy + 10);
+  g.closePath();
+  g.fillPath();
+  
+  g.generateTexture(TILE_TYPE.MERGER, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成加工器纹理
  */
-function generateProcessorTexture(scene, size) {
+function generateProcessorTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 12;
   
-  // 橙色方块
-  g.fillStyle(COLORS.PROCESSOR, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 4);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.PROCESSOR, darkenColor(COLORS.PROCESSOR, 30));
   
-  // 齿轮图案
-  const cx = size / 2;
-  const cy = size / 2;
-  const radius = 16;
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
+  const gearRadius = 28;
   const teethCount = 8;
-  const toothLen = 6;
+  const toothLen = 10;
   
-  // 中心圆
-  g.fillStyle(0xffffff, 1);
-  g.fillCircle(cx, cy, radius - 4);
+  // 齿轮外圈
+  g.lineStyle(6, 0xe8e8e8, 0.9);
+  g.strokeCircle(cx, cy, gearRadius);
   
   // 齿轮齿
-  g.fillStyle(0xffffff, 1);
   for (let i = 0; i < teethCount; i++) {
     const angle = (i / teethCount) * Math.PI * 2;
-    const x1 = cx + Math.cos(angle) * (radius - 2);
-    const y1 = cy + Math.sin(angle) * (radius - 2);
-    const x2 = cx + Math.cos(angle) * (radius + toothLen);
-    const y2 = cy + Math.sin(angle) * (radius + toothLen);
+    const x1 = cx + Math.cos(angle) * gearRadius;
+    const y1 = cy + Math.sin(angle) * gearRadius;
+    const x2 = cx + Math.cos(angle) * (gearRadius + toothLen);
+    const y2 = cy + Math.sin(angle) * (gearRadius + toothLen);
     
-    g.lineStyle(4, 0xffffff, 1);
+    g.lineStyle(8, 0xe8e8e8, 1);
     g.lineBetween(x1, y1, x2, y2);
   }
   
-  // 中心深色圆
+  // 中心装饰
+  g.fillStyle(0xe8e8e8, 0.9);
+  g.fillCircle(cx, cy, 14);
   g.fillStyle(COLORS.PROCESSOR, 1);
-  g.fillCircle(cx, cy, 6);
+  g.fillCircle(cx, cy, 8);
   
-  g.generateTexture(TILE_TYPE.PROCESSOR, size, size);
+  g.generateTexture(TILE_TYPE.PROCESSOR, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成过滤器纹理
  */
-function generateFilterTexture(scene, size) {
+function generateFilterTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 12;
   
-  // 青色方块
-  g.fillStyle(COLORS.FILTER, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 4);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.FILTER, darkenColor(COLORS.FILTER, 30));
+  
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
   
   // 漏斗图案
-  g.fillStyle(0xffffff, 1);
-  const cx = size / 2;
-  const cy = size / 2;
+  g.fillStyle(0xe8e8e8, 0.95);
   
   // 漏斗上部（梯形）
   g.beginPath();
-  g.moveTo(cx - 20, cy - 16);
-  g.lineTo(cx + 20, cy - 16);
-  g.lineTo(cx + 8, cy + 4);
-  g.lineTo(cx - 8, cy + 4);
+  g.moveTo(cx - 36, cy - 28);
+  g.lineTo(cx + 36, cy - 28);
+  g.lineTo(cx + 14, cy + 6);
+  g.lineTo(cx - 14, cy + 6);
   g.closePath();
   g.fillPath();
   
   // 漏斗下部（矩形）
-  g.fillRect(cx - 4, cy + 4, 8, 16);
+  g.fillRoundedRect(cx - 8, cy + 6, 16, 28, 4);
   
-  g.generateTexture(TILE_TYPE.FILTER, size, size);
+  // 滤网线条
+  g.lineStyle(3, COLORS.FILTER, 0.8);
+  g.lineBetween(cx - 24, cy - 16, cx + 24, cy - 16);
+  g.lineBetween(cx - 18, cy - 8, cx + 18, cy - 8);
+  g.lineBetween(cx - 12, cy, cx + 12, cy);
+  
+  g.generateTexture(TILE_TYPE.FILTER, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成缓冲区纹理
  */
-function generateBufferTexture(scene, size) {
+function generateBufferTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
+  const padding = 6;
+  const radius = 12;
   
-  // 蓝色方块
-  g.fillStyle(COLORS.BUFFER, 1);
-  g.fillRoundedRect(2, 2, size - 4, size - 4, 4);
+  // 工业风格底板
+  drawIndustrialPanel(g, padding, padding, SIZE - padding * 2, SIZE - padding * 2, radius, COLORS.BUFFER, darkenColor(COLORS.BUFFER, 30));
   
-  // 堆叠横线图案
-  g.fillStyle(0xffffff, 1);
-  const cx = size / 2;
-  const startY = size * 0.25;
-  const lineHeight = 6;
-  const lineGap = 8;
+  const cx = SIZE / 2;
+  
+  // 堆叠层效果（模拟缓冲槽）
+  const startY = SIZE * 0.22;
+  const lineHeight = 12;
+  const lineGap = 14;
   
   for (let i = 0; i < 4; i++) {
     const y = startY + i * lineGap;
-    const width = 30 - i * 4;
-    g.fillRoundedRect(cx - width / 2, y, width, lineHeight, 2);
+    const width = 56 - i * 8;
+    
+    // 层背景
+    g.fillStyle(0xe8e8e8, 0.9 - i * 0.1);
+    g.fillRoundedRect(cx - width / 2, y, width, lineHeight, 4);
+    
+    // 层阴影
+    g.fillStyle(darkenColor(COLORS.BUFFER, 40), 0.5);
+    g.fillRoundedRect(cx - width / 2, y + lineHeight - 3, width, 3, 2);
   }
   
-  g.generateTexture(TILE_TYPE.BUFFER, size, size);
+  // 底部支架
+  g.fillStyle(0xe8e8e8, 0.6);
+  g.fillRoundedRect(cx - 8, SIZE * 0.75, 16, 16, 3);
+  
+  g.generateTexture(TILE_TYPE.BUFFER, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成墙壁纹理
  */
-function generateWallTexture(scene, size) {
+function generateWallTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
   
   // 灰色填充方块
   g.fillStyle(COLORS.WALL, 1);
-  g.fillRect(0, 0, size, size);
+  g.fillRect(0, 0, SIZE, SIZE);
+  
+  // 内凹效果
+  g.lineStyle(3, lightenColor(COLORS.WALL, 15), 0.5);
+  g.lineBetween(4, 4, SIZE - 4, 4);
+  g.lineBetween(4, 4, 4, SIZE - 4);
+  
+  g.lineStyle(3, darkenColor(COLORS.WALL, 20), 0.5);
+  g.lineBetween(SIZE - 4, 4, SIZE - 4, SIZE - 4);
+  g.lineBetween(4, SIZE - 4, SIZE - 4, SIZE - 4);
   
   // X图案
-  g.lineStyle(4, 0x333333, 1);
-  g.lineBetween(8, 8, size - 8, size - 8);
-  g.lineBetween(size - 8, 8, 8, size - 8);
+  g.lineStyle(8, darkenColor(COLORS.WALL, 30), 0.7);
+  g.lineBetween(20, 20, SIZE - 20, SIZE - 20);
+  g.lineBetween(SIZE - 20, 20, 20, SIZE - 20);
   
-  g.generateTexture(TILE_TYPE.WALL, size, size);
+  g.generateTexture(TILE_TYPE.WALL, SIZE, SIZE);
   g.destroy();
 }
 
 /**
  * 生成高亮纹理
  */
-function generateHighlightTexture(scene, size) {
+function generateHighlightTexture(scene) {
   const g = scene.make.graphics({ x: 0, y: 0, add: false });
   
-  // 黄色半透明方形边框
-  g.lineStyle(3, COLORS.HIGHLIGHT, 0.8);
-  g.strokeRect(2, 2, size - 4, size - 4);
+  // 琥珀色边框（主强调色）
+  g.lineStyle(6, COLORS.HIGHLIGHT, 0.8);
+  g.strokeRoundedRect(4, 4, SIZE - 8, SIZE - 8, 12);
   
   // 角落强调
-  const cornerLen = 10;
-  g.lineStyle(4, COLORS.HIGHLIGHT, 1);
+  const cornerLen = 20;
+  g.lineStyle(8, COLORS.HIGHLIGHT, 1);
   
   // 左上角
   g.lineBetween(0, 0, cornerLen, 0);
   g.lineBetween(0, 0, 0, cornerLen);
   
   // 右上角
-  g.lineBetween(size, 0, size - cornerLen, 0);
-  g.lineBetween(size, 0, size, cornerLen);
+  g.lineBetween(SIZE, 0, SIZE - cornerLen, 0);
+  g.lineBetween(SIZE, 0, SIZE, cornerLen);
   
   // 左下角
-  g.lineBetween(0, size, cornerLen, size);
-  g.lineBetween(0, size, 0, size - cornerLen);
+  g.lineBetween(0, SIZE, cornerLen, SIZE);
+  g.lineBetween(0, SIZE, 0, SIZE - cornerLen);
   
   // 右下角
-  g.lineBetween(size, size, size - cornerLen, size);
-  g.lineBetween(size, size, size, size - cornerLen);
+  g.lineBetween(SIZE, SIZE, SIZE - cornerLen, SIZE);
+  g.lineBetween(SIZE, SIZE, SIZE, SIZE - cornerLen);
   
-  g.generateTexture('highlight', size, size);
+  g.generateTexture('highlight', SIZE, SIZE);
   g.destroy();
 }
 
@@ -387,7 +544,7 @@ function generateHighlightTexture(scene, size) {
  * 生成物品纹理
  */
 function generateItemTextures(scene, itemSize) {
-  const radius = itemSize / 2 - 2;
+  const radius = itemSize / 2 - 4;
   
   // 原料颜色映射
   const rawColors = {
@@ -406,8 +563,15 @@ function generateItemTextures(scene, itemSize) {
   // 生成原料纹理（空心圆圈）
   for (const [type, color] of Object.entries(rawColors)) {
     const g = scene.make.graphics({ x: 0, y: 0, add: false });
-    g.lineStyle(3, color, 1);
+    
+    // 外圈
+    g.lineStyle(6, color, 1);
     g.strokeCircle(itemSize / 2, itemSize / 2, radius);
+    
+    // 内部微弱高光
+    g.fillStyle(color, 0.2);
+    g.fillCircle(itemSize / 2, itemSize / 2, radius - 4);
+    
     g.generateTexture(type, itemSize, itemSize);
     g.destroy();
   }
@@ -415,11 +579,19 @@ function generateItemTextures(scene, itemSize) {
   // 生成成品纹理（实心圆）
   for (const [type, color] of Object.entries(procColors)) {
     const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    
+    // 实心圆
     g.fillStyle(color, 1);
     g.fillCircle(itemSize / 2, itemSize / 2, radius);
-    // 添加高光效果
+    
+    // 高光效果
     g.fillStyle(0xffffff, 0.3);
-    g.fillCircle(itemSize / 2 - 3, itemSize / 2 - 3, radius / 3);
+    g.fillCircle(itemSize / 2 - 6, itemSize / 2 - 6, radius / 3);
+    
+    // 边缘
+    g.lineStyle(3, darkenColor(color, 30), 0.5);
+    g.strokeCircle(itemSize / 2, itemSize / 2, radius);
+    
     g.generateTexture(type, itemSize, itemSize);
     g.destroy();
   }

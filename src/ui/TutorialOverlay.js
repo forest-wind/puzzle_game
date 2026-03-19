@@ -41,7 +41,7 @@ export default class TutorialOverlay {
     const tutorialText = this.scene.add.text(boxX, boxY - 20, this.text, {
       fontSize: '18px',
       fontFamily: 'Arial, sans-serif',
-      color: '#ffffff',
+      color: '#e8e8e8',
       align: 'center',
       wordWrap: { width: boxWidth - boxPadding * 2 },
       lineSpacing: 8
@@ -52,7 +52,7 @@ export default class TutorialOverlay {
 
     // 背景框
     const box = this.scene.add.graphics();
-    box.fillStyle(0x16213e, 0.95);
+    box.fillStyle(0x242424, 0.95);
     box.fillRoundedRect(boxX - boxWidth / 2, boxY - boxHeight / 2, boxWidth, boxHeight, 12);
     box.lineStyle(3, COLORS.UI_PRIMARY, 1);
     box.strokeRoundedRect(boxX - boxWidth / 2, boxY - boxHeight / 2, boxWidth, boxHeight, 12);
@@ -66,7 +66,7 @@ export default class TutorialOverlay {
     const continueText = this.scene.add.text(boxX, boxY + textHeight / 2 + 25, '点击任意处继续', {
       fontSize: '14px',
       fontFamily: 'Arial, sans-serif',
-      color: '#888888'
+      color: '#808080'
     }).setOrigin(0.5);
     this.container.add(continueText);
 

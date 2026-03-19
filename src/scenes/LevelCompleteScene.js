@@ -48,7 +48,7 @@ export class LevelCompleteScene extends Phaser.Scene {
 
     // 面板背景
     const bg = this.add.graphics();
-    bg.fillStyle(0x16213e, 1);
+    bg.fillStyle(0x242424, 1);
     bg.fillRoundedRect(-panelWidth / 2, -panelHeight / 2, panelWidth, panelHeight, 16);
     bg.lineStyle(4, COLORS.UI_PRIMARY, 1);
     bg.strokeRoundedRect(-panelWidth / 2, -panelHeight / 2, panelWidth, panelHeight, 16);
@@ -62,7 +62,7 @@ export class LevelCompleteScene extends Phaser.Scene {
       fontSize: '36px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     panel.add(title);
 
@@ -88,13 +88,13 @@ export class LevelCompleteScene extends Phaser.Scene {
       this.starContainers.push(starContainer);
 
       const starGraphics = this.add.graphics();
-      const starColor = i < this.stars ? 0xf39c12 : 0x333333;
+      const starColor = i < this.stars ? 0xc49a5c : 0x3a3a3a;
       this.drawStar(starGraphics, 0, 0, 25, starColor);
       
       // 如果是获得的星，添加发光效果
       if (i < this.stars) {
         const glow = this.add.graphics();
-        glow.fillStyle(0xf39c12, 0.3);
+        glow.fillStyle(0xc49a5c, 0.3);
         glow.fillCircle(0, 0, 35);
         starContainer.add(glow);
       }
@@ -106,14 +106,14 @@ export class LevelCompleteScene extends Phaser.Scene {
     const movesText = this.add.text(0, -panelHeight / 2 + 210, `使用步数: ${this.moves}`, {
       fontSize: '22px',
       fontFamily: 'Arial, sans-serif',
-      color: '#ffffff'
+      color: '#e8e8e8'
     }).setOrigin(0.5);
     panel.add(movesText);
 
     const parText = this.add.text(0, -panelHeight / 2 + 245, `基准步数: ${this.parMoves}`, {
       fontSize: '18px',
       fontFamily: 'Arial, sans-serif',
-      color: '#888888'
+      color: '#808080'
     }).setOrigin(0.5);
     panel.add(parText);
 
@@ -247,7 +247,7 @@ export class LevelCompleteScene extends Phaser.Scene {
     graphics.fillPath();
 
     // 边框
-    graphics.lineStyle(2, color === 0xf39c12 ? 0xd68910 : 0x222222, 1);
+    graphics.lineStyle(2, color === 0xc49a5c ? 0xa87a4a : 0x2a2a2a, 1);
     graphics.beginPath();
     for (let i = 0; i < spikes * 2; i++) {
       const r = i % 2 === 0 ? outerRadius : innerRadius;
@@ -274,7 +274,7 @@ export class LevelCompleteScene extends Phaser.Scene {
 
     // 按钮背景
     const bg = this.add.graphics();
-    this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x0a0a1e, COLORS.UI_PRIMARY, 2);
+    this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x1a1a1a, COLORS.UI_PRIMARY, 2);
     container.add(bg);
 
     // 按钮文字
@@ -282,7 +282,7 @@ export class LevelCompleteScene extends Phaser.Scene {
       fontSize: '18px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     container.add(btnText);
 
@@ -294,14 +294,14 @@ export class LevelCompleteScene extends Phaser.Scene {
     // 交互效果
     hitArea.on('pointerover', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x1a1a3e, 0x7de8ff, 3);
-      btnText.setColor('#7de8ff');
+      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x242424, 0xe8a878, 3);
+      btnText.setColor('#e8a878');
     });
 
     hitArea.on('pointerout', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x0a0a1e, COLORS.UI_PRIMARY, 2);
-      btnText.setColor('#53d8fb');
+      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x1a1a1a, COLORS.UI_PRIMARY, 2);
+      btnText.setColor('#d4915e');
       container.setScale(1);
     });
 

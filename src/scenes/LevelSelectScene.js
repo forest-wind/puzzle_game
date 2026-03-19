@@ -53,7 +53,7 @@ export class LevelSelectScene extends Phaser.Scene {
       fontSize: '32px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#ffffff'
+      color: '#e8e8e8'
     }).setOrigin(0.5);
 
     // 返回按钮
@@ -109,7 +109,7 @@ export class LevelSelectScene extends Phaser.Scene {
 
     // 章节背景
     const bg = this.add.graphics();
-    bg.fillStyle(0x16213e, 0.8);
+    bg.fillStyle(0x242424, 0.8);
     bg.fillRoundedRect(0, 0, width, height, 8);
     bg.lineStyle(2, COLORS.UI_PRIMARY, 0.5);
     bg.strokeRoundedRect(0, 0, width, height, 8);
@@ -120,7 +120,7 @@ export class LevelSelectScene extends Phaser.Scene {
       fontSize: '18px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     container.add(chapterName);
 
@@ -162,7 +162,7 @@ export class LevelSelectScene extends Phaser.Scene {
     
     if (isUnlocked) {
       // 解锁状态
-      bg.fillStyle(0x0a0a1e, 1);
+      bg.fillStyle(0x1a1a1a, 1);
       bg.fillCircle(0, 0, radius);
       bg.lineStyle(3, COLORS.UI_PRIMARY, 1);
       bg.strokeCircle(0, 0, radius);
@@ -172,7 +172,7 @@ export class LevelSelectScene extends Phaser.Scene {
         fontSize: '22px',
         fontFamily: 'Arial, sans-serif',
         fontStyle: 'bold',
-        color: '#ffffff'
+        color: '#e8e8e8'
       }).setOrigin(0.5);
       btnContainer.add(levelNum);
 
@@ -183,7 +183,7 @@ export class LevelSelectScene extends Phaser.Scene {
       
       for (let s = 0; s < 3; s++) {
         const starX = (s - 1) * starSpacing;
-        const starColor = s < progress.stars ? 0xf39c12 : 0x333333;
+        const starColor = s < progress.stars ? 0xc49a5c : 0x3a3a3a;
         this.drawSmallStar(bg, starX, starY, starRadius, starColor);
       }
       
@@ -197,26 +197,26 @@ export class LevelSelectScene extends Phaser.Scene {
       // 交互效果
       hitArea.on('pointerover', () => {
         bg.clear();
-        bg.fillStyle(0x1a1a3e, 1);
+        bg.fillStyle(0x242424, 1);
         bg.fillCircle(0, 0, radius);
-        bg.lineStyle(4, 0x7de8ff, 1);
+        bg.lineStyle(4, 0xe8a878, 1);
         bg.strokeCircle(0, 0, radius);
         for (let s = 0; s < 3; s++) {
           const starX = (s - 1) * starSpacing;
-          const starColor = s < progress.stars ? 0xf39c12 : 0x333333;
+          const starColor = s < progress.stars ? 0xc49a5c : 0x3a3a3a;
           this.drawSmallStar(bg, starX, starY, starRadius, starColor);
         }
       });
 
       hitArea.on('pointerout', () => {
         bg.clear();
-        bg.fillStyle(0x0a0a1e, 1);
+        bg.fillStyle(0x1a1a1a, 1);
         bg.fillCircle(0, 0, radius);
         bg.lineStyle(3, COLORS.UI_PRIMARY, 1);
         bg.strokeCircle(0, 0, radius);
         for (let s = 0; s < 3; s++) {
           const starX = (s - 1) * starSpacing;
-          const starColor = s < progress.stars ? 0xf39c12 : 0x333333;
+          const starColor = s < progress.stars ? 0xc49a5c : 0x3a3a3a;
           this.drawSmallStar(bg, starX, starY, starRadius, starColor);
         }
         btnContainer.setScale(1);
@@ -233,9 +233,9 @@ export class LevelSelectScene extends Phaser.Scene {
       });
     } else {
       // 锁定状态
-      bg.fillStyle(0x1a1a2e, 0.5);
+      bg.fillStyle(0x1c1c1c, 0.5);
       bg.fillCircle(0, 0, radius);
-      bg.lineStyle(2, 0x333333, 1);
+      bg.lineStyle(2, 0x3a3a3a, 1);
       bg.strokeCircle(0, 0, radius);
       btnContainer.add(bg);
 
@@ -279,17 +279,17 @@ export class LevelSelectScene extends Phaser.Scene {
     const graphics = this.add.graphics();
     
     // 锁身（圆角矩形）
-    graphics.fillStyle(0x555555, 1);
+    graphics.fillStyle(0x4a4a4a, 1);
     graphics.fillRoundedRect(x - size * 0.6, y - size * 0.2, size * 1.2, size * 1.0, 3);
     
     // 锁环（半圆弧）
-    graphics.lineStyle(3, 0x555555, 1);
+    graphics.lineStyle(3, 0x4a4a4a, 1);
     graphics.beginPath();
     graphics.arc(x, y - size * 0.2, size * 0.4, Math.PI, 0, false);
     graphics.strokePath();
     
     // 锁孔
-    graphics.fillStyle(0x1a1a2e, 1);
+    graphics.fillStyle(0x1c1c1c, 1);
     graphics.fillCircle(x, y + size * 0.1, size * 0.15);
     
     container.add(graphics);
@@ -303,14 +303,14 @@ export class LevelSelectScene extends Phaser.Scene {
 
     // 按钮背景
     const bg = this.add.graphics();
-    this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x0a0a1e, COLORS.UI_PRIMARY, 2);
+    this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x1a1a1a, COLORS.UI_PRIMARY, 2);
     container.add(bg);
 
     // 按钮文字
     const btnText = this.add.text(0, 0, text, {
       fontSize: '16px',
       fontFamily: 'Arial, sans-serif',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     container.add(btnText);
 
@@ -322,14 +322,14 @@ export class LevelSelectScene extends Phaser.Scene {
     // 交互效果
     hitArea.on('pointerover', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x1a1a3e, 0x7de8ff, 3);
-      btnText.setColor('#7de8ff');
+      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x242424, 0xe8a878, 3);
+      btnText.setColor('#e8a878');
     });
 
     hitArea.on('pointerout', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x0a0a1e, COLORS.UI_PRIMARY, 2);
-      btnText.setColor('#53d8fb');
+      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 8, 0x1a1a1a, COLORS.UI_PRIMARY, 2);
+      btnText.setColor('#d4915e');
       container.setScale(1);
     });
 

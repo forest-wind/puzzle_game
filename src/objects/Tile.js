@@ -41,8 +41,8 @@ export default class Tile {
     this.sprite = this.scene.add.sprite(x, y, this.type);
     this.sprite.setOrigin(0.5, 0.5);
 
-    // 根据方向旋转 sprite
-    this.sprite.setAngle(this.direction * 90);
+    // 根据方向旋转 sprite (基础纹理指向右，需要 -1 偏移)
+    this.sprite.setAngle((this.direction - 1) * 90);
 
     // 设置交互
     this.sprite.setInteractive();
@@ -62,7 +62,7 @@ export default class Tile {
     if (this.sprite) {
       this.scene.tweens.add({
         targets: this.sprite,
-        angle: this.direction * 90,
+        angle: (this.direction - 1) * 90,
         duration: 150,
         ease: 'Power2'
       });

@@ -40,7 +40,7 @@ export default class Toolbar {
 
     // 背景
     const bg = this.scene.add.graphics();
-    bg.fillStyle(0x0a0a1e, 0.95);
+    bg.fillStyle(0x1a1a1a, 0.95);
     bg.fillRect(0, 0, width, toolbarHeight);
     bg.lineStyle(1, COLORS.UI_PRIMARY, 0.3);
     bg.lineBetween(0, 0, width, 0);
@@ -53,7 +53,7 @@ export default class Toolbar {
     this.modeText = this.scene.add.text(width / 2, 30, '编辑模式', {
       fontSize: '16px',
       fontFamily: 'Arial, sans-serif',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     this.container.add(this.modeText);
 
@@ -91,7 +91,7 @@ export default class Toolbar {
 
       // 背景框
       const itemBg = this.scene.add.graphics();
-      itemBg.fillStyle(0x16213e, 1);
+      itemBg.fillStyle(0x242424, 1);
       itemBg.fillRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
       itemBg.lineStyle(2, COLORS.GRID_LINE, 1);
       itemBg.strokeRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
@@ -110,7 +110,7 @@ export default class Toolbar {
       hitArea.on('pointerover', () => {
         if (this.currentMode === MODE.EDIT) {
           itemBg.clear();
-          itemBg.fillStyle(0x1a1a3e, 1);
+          itemBg.fillStyle(0x2e2e2e, 1);
           itemBg.fillRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
           itemBg.lineStyle(2, COLORS.UI_PRIMARY, 1);
           itemBg.strokeRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
@@ -120,7 +120,7 @@ export default class Toolbar {
       hitArea.on('pointerout', () => {
         const isSelected = this.selectedInventoryIndex === index;
         itemBg.clear();
-        itemBg.fillStyle(isSelected ? 0x2a2a4e : 0x16213e, 1);
+        itemBg.fillStyle(isSelected ? 0x3a3a3a : 0x242424, 1);
         itemBg.fillRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
         itemBg.lineStyle(2, isSelected ? COLORS.HIGHLIGHT : COLORS.GRID_LINE, 1);
         itemBg.strokeRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
@@ -147,7 +147,7 @@ export default class Toolbar {
     if (this.selectedInventoryIndex >= 0 && this.inventoryItems[this.selectedInventoryIndex]) {
       const prev = this.inventoryItems[this.selectedInventoryIndex];
       prev.bg.clear();
-      prev.bg.fillStyle(0x16213e, 1);
+      prev.bg.fillStyle(0x242424, 1);
       prev.bg.fillRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
       prev.bg.lineStyle(2, COLORS.GRID_LINE, 1);
       prev.bg.strokeRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
@@ -164,7 +164,7 @@ export default class Toolbar {
     if (this.inventoryItems[index]) {
       const curr = this.inventoryItems[index];
       curr.bg.clear();
-      curr.bg.fillStyle(0x2a2a4e, 1);
+      curr.bg.fillStyle(0x3a3a3a, 1);
       curr.bg.fillRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
       curr.bg.lineStyle(2, COLORS.HIGHLIGHT, 1);
       curr.bg.strokeRoundedRect(-itemSize / 2, -itemSize / 2, itemSize, itemSize, 6);
@@ -219,14 +219,14 @@ export default class Toolbar {
     this.container.add(btnContainer);
 
     const bg = this.scene.add.graphics();
-    this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 6, 0x16213e, COLORS.UI_PRIMARY, 2);
+    this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 6, 0x242424, COLORS.UI_PRIMARY, 2);
     btnContainer.add(bg);
 
     const btnText = this.scene.add.text(0, 0, text, {
       fontSize: '16px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     btnContainer.add(btnText);
 
@@ -236,14 +236,14 @@ export default class Toolbar {
 
     hitArea.on('pointerover', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 6, 0x1a1a3e, 0x7de8ff, 3);
-      btnText.setColor('#7de8ff');
+      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 6, 0x2e2e2e, 0xe8a878, 3);
+      btnText.setColor('#e8a878');
     });
 
     hitArea.on('pointerout', () => {
       bg.clear();
-      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 6, 0x16213e, COLORS.UI_PRIMARY, 2);
-      btnText.setColor('#53d8fb');
+      this.drawRoundedButton(bg, -width / 2, -height / 2, width, height, 6, 0x242424, COLORS.UI_PRIMARY, 2);
+      btnText.setColor('#d4915e');
     });
 
     hitArea.on('pointerdown', () => {
@@ -294,10 +294,10 @@ export default class Toolbar {
     if (this.modeText) {
       if (mode === MODE.RUN) {
         this.modeText.setText('运行中...');
-        this.modeText.setColor('#f39c12');
+        this.modeText.setColor('#c49a5c');
       } else {
         this.modeText.setText('编辑模式');
-        this.modeText.setColor('#53d8fb');
+        this.modeText.setColor('#d4915e');
       }
     }
 

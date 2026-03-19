@@ -473,7 +473,7 @@ export class GameScene extends Phaser.Scene {
       fontSize: '64px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#2ecc71'
+      color: '#5b8c5a'
     }).setOrigin(0.5);
     successText.setAlpha(0);
     successText.setScale(0.5);
@@ -514,7 +514,7 @@ export class GameScene extends Phaser.Scene {
 
     // 背景
     const bg = this.add.graphics();
-    bg.fillStyle(0x1a1a2e, 0.9);
+    bg.fillStyle(0x242424, 0.9);
     bg.fillRoundedRect(-200, -60, 400, 120, 12);
     bg.lineStyle(3, COLORS.FAILURE, 1);
     bg.strokeRoundedRect(-200, -60, 400, 120, 12);
@@ -525,7 +525,7 @@ export class GameScene extends Phaser.Scene {
       fontSize: '28px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#e74c3c'
+      color: '#c45c4c'
     }).setOrigin(0.5);
     container.add(failText);
 
@@ -533,7 +533,7 @@ export class GameScene extends Phaser.Scene {
     const reasonText = this.add.text(0, 20, reason || '请检查流水线配置', {
       fontSize: '16px',
       fontFamily: 'Arial, sans-serif',
-      color: '#ffffff'
+      color: '#e8e8e8'
     }).setOrigin(0.5);
     container.add(reasonText);
 

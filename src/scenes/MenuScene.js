@@ -43,7 +43,7 @@ export class MenuScene extends Phaser.Scene {
     this.drawGear(graphics, 680, 480, 55, 8);
     
     // 绘制装饰性管道
-    graphics.lineStyle(6, 0x2a2a4e, 0.5);
+    graphics.lineStyle(6, 0x2e2e2e, 0.5);
     
     // 左侧竖向管道
     graphics.beginPath();
@@ -64,7 +64,7 @@ export class MenuScene extends Phaser.Scene {
     graphics.strokePath();
     
     // 管道接口圆点
-    graphics.fillStyle(0x3a3a5e, 0.6);
+    graphics.fillStyle(0x3a3a3a, 0.6);
     graphics.fillCircle(50, 200, 10);
     graphics.fillCircle(50, 400, 10);
     graphics.fillCircle(750, 250, 10);
@@ -77,7 +77,7 @@ export class MenuScene extends Phaser.Scene {
    * 绘制齿轮装饰
    */
   drawGear(graphics, x, y, radius, teeth) {
-    graphics.lineStyle(3, 0x2a2a4e, 0.4);
+    graphics.lineStyle(3, 0x2e2e2e, 0.4);
     
     // 外圈
     graphics.strokeCircle(x, y, radius);
@@ -101,7 +101,7 @@ export class MenuScene extends Phaser.Scene {
     }
     
     // 中心圆
-    graphics.fillStyle(0x2a2a4e, 0.3);
+    graphics.fillStyle(0x2e2e2e, 0.3);
     graphics.fillCircle(x, y, radius * 0.2);
   }
 
@@ -114,8 +114,8 @@ export class MenuScene extends Phaser.Scene {
       fontSize: '72px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb',
-      stroke: '#1a1a2e',
+      color: '#e8e8e8',
+      stroke: '#1c1c1c',
       strokeThickness: 6
     }).setOrigin(0.5);
 
@@ -123,7 +123,7 @@ export class MenuScene extends Phaser.Scene {
     const subtitle = this.add.text(width / 2, -50, '修复流水线', {
       fontSize: '28px',
       fontFamily: 'Arial, sans-serif',
-      color: '#ffffff'
+      color: '#a0a0a0'
     }).setOrigin(0.5).setAlpha(0);
 
     // 标题滑入动画
@@ -160,7 +160,7 @@ export class MenuScene extends Phaser.Scene {
 
     // 按钮背景
     const btnBg = this.add.graphics();
-    this.drawRoundedButton(btnBg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 12, 0x0a0a1e, COLORS.UI_PRIMARY, 3);
+    this.drawRoundedButton(btnBg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 12, 0x1a1a1a, COLORS.UI_PRIMARY, 3);
     buttonContainer.add(btnBg);
 
     // 按钮文字
@@ -168,7 +168,7 @@ export class MenuScene extends Phaser.Scene {
       fontSize: '28px',
       fontFamily: 'Arial, sans-serif',
       fontStyle: 'bold',
-      color: '#53d8fb'
+      color: '#d4915e'
     }).setOrigin(0.5);
     buttonContainer.add(btnText);
 
@@ -180,14 +180,14 @@ export class MenuScene extends Phaser.Scene {
     // 按钮交互效果
     hitArea.on('pointerover', () => {
       btnBg.clear();
-      this.drawRoundedButton(btnBg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 12, 0x1a1a3e, 0x7de8ff, 4);
-      btnText.setColor('#7de8ff');
+      this.drawRoundedButton(btnBg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 12, 0x242424, 0xe8a878, 4);
+      btnText.setColor('#e8a878');
     });
 
     hitArea.on('pointerout', () => {
       btnBg.clear();
-      this.drawRoundedButton(btnBg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 12, 0x0a0a1e, COLORS.UI_PRIMARY, 3);
-      btnText.setColor('#53d8fb');
+      this.drawRoundedButton(btnBg, -btnWidth / 2, -btnHeight / 2, btnWidth, btnHeight, 12, 0x1a1a1a, COLORS.UI_PRIMARY, 3);
+      btnText.setColor('#d4915e');
       buttonContainer.setScale(1);
     });
 
@@ -238,14 +238,14 @@ export class MenuScene extends Phaser.Scene {
 
       // 星星图标
       const starGraphics = this.add.graphics();
-      this.drawStar(starGraphics, -50, 0, 15, 0xf39c12);
+      this.drawStar(starGraphics, -50, 0, 15, 0xc49a5c);
       starContainer.add(starGraphics);
 
       // 星数文字
       const starText = this.add.text(-25, 0, `${totalStars} / ${maxStars}`, {
         fontSize: '24px',
         fontFamily: 'Arial, sans-serif',
-        color: '#ffffff'
+        color: '#e8e8e8'
       }).setOrigin(0, 0.5);
       starContainer.add(starText);
 
